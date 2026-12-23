@@ -20,6 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>(function(){try{var c=document.createElement("canvas");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(c.getContext("webgl2")||c.getContext("webgl")))document.documentElement.classList.add("anim");}catch(e){}})();</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,7 +54,7 @@
       "name": "Koľko spolupráca stojí?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cenu uvedieme v písomnej ponuke ešte pred začatím práce, podľa dohodnutého rozsahu a výstupov. Spoločnosť nie je platiteľom DPH, k cene sa DPH nepripočítava."
+        "text": "Ceny, od ktorých začíname, sú uvedené v cenníku. Presnú cenu uvedieme v písomnej ponuke ešte pred začatím práce, podľa dohodnutého rozsahu a výstupov. Spoločnosť nie je platiteľom DPH, uvedené ceny sú konečné."
       }
     },
     {
@@ -77,7 +78,7 @@
       "name": "Pracujete aj mimo Bratislavy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Áno, na celom Slovensku. Na stretnutia chodíme osobne k vám."
+        "text": "Áno, na celom Slovensku. Na stretnutia chodíme osobne k vám. Mimo Bratislavy účtujeme cestovné 0,45 € za kilometer, čas strávený na ceste neúčtujeme."
       }
     },
     {
@@ -103,6 +104,7 @@
     </a>
     <nav class="nav" aria-label="Hlavná navigácia">
       <a href="#sluzby">Služby</a>
+      <a href="#cennik">Cenník</a>
       <a href="#postup">Postup</a>
       <a href="#o-spolocnosti">O spoločnosti</a>
       <a href="#otazky">Otázky</a>
@@ -113,23 +115,61 @@
 
 <main id="obsah">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">Poradenstvo pre techniku, firmy a zdravotníctvo</span>
-        <h1 id="hero-title">Poradenstvo od človeka, ktorý prevádzku pozná zvnútra</h1>
-        <p class="lead">Firmám pomáhame nezávisle posúdiť technické riešenia a nastaviť procesy a zodpovednosti. Vedeniu zdravotníckych a sociálnych zariadení pomáhame s vybavovaním sťažností a so spoluprácou tímov. Navrhujeme zmeny, ktoré sa dajú schváliť, zaviesť a vyhodnotiť.</p>
-        <div class="hero-actions">
-          <a class="btn btn-brass" href="#kontakt">Dohodnúť stretnutie</a>
-          <a class="btn btn-outline-light" href="#sluzby">Pozrieť služby</a>
+  <section class="hs" id="pribeh" aria-labelledby="hero-title">
+    <div class="hs-stage">
+      <div class="hs-wash" id="hs-wash" aria-hidden="true"></div>
+      <canvas class="hs-canvas" id="hs-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hs-grid">
+        <div class="hs-text">
+          <ol class="hs-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+          <div class="hs-panel hs-hero on" data-step="0">
+            <span class="eyebrow">Poradenstvo pre techniku, firmy a zdravotníctvo</span>
+            <h1 id="hero-title">Poradenstvo od človeka, ktorý prevádzku pozná zvnútra</h1>
+            <p class="lead">Firmám pomáhame nezávisle posúdiť technické riešenia a nastaviť procesy a zodpovednosti. Vedeniu zdravotníckych a sociálnych zariadení pomáhame s vybavovaním sťažností a so spoluprácou tímov. Navrhujeme zmeny, ktoré sa dajú schváliť, zaviesť a vyhodnotiť.</p>
+            <div class="hero-actions">
+              <a class="btn btn-brass" href="#kontakt">Dohodnúť stretnutie</a>
+              <a class="btn btn-outline-light" href="#sluzby">Pozrieť služby</a>
+            </div>
+            <ul class="hero-proof">
+              <li>MBA, manažment v&nbsp;zdravotníctve</li>
+              <li>Prax v&nbsp;súkromných a&nbsp;neštátnych zdravotníckych zariadeniach</li>
+              <li>Pôsobnosť na celom Slovensku</li>
+            </ul>
+          </div>
+          <div class="hs-panel" data-step="1">
+            <span class="eyebrow">Ako to vyzerá dnes</span>
+            <h2>Každý rieši niečo iné</h2>
+            <p>Ponuky dodávateľov, sťažnosti, porady, e-maily. Informácií je veľa, ale nie je z nich jasné, čo robiť ďalej.</p>
+          </div>
+          <div class="hs-panel" data-step="2">
+            <span class="eyebrow">Čo urobíme</span>
+            <h2>Roztriedime, čo sa naozaj deje</h2>
+            <p>Pozrieme sa na vašu prevádzku zvonka a s údajmi. Zistíme, čo sa opakuje, kde sa stráca čas a ktorá príčina stojí za väčšinou problémov.</p>
+          </div>
+          <div class="hs-panel hs-light" data-step="3">
+            <span class="eyebrow">Výsledok</span>
+            <h2>Poriadok, ktorý vydrží aj bez nás</h2>
+            <p>Jasný postup, zodpovednosti a ukazovatele, podľa ktorých vedenie vidí, či zmena funguje.</p>
+            <a class="btn btn-blue" href="#kontakt">Dohodnúť stretnutie</a>
+          </div>
         </div>
-        <ul class="hero-proof">
-          <li>MBA, manažment v&nbsp;zdravotníctve</li>
-          <li>Prax v&nbsp;súkromných a&nbsp;neštátnych zdravotníckych zariadeniach</li>
-          <li>Pôsobnosť na celom Slovensku</li>
-        </ul>
+        <div class="hs-art" id="hs-art">
+          <svg class="hs-logo" viewBox="0 6 120 92" aria-hidden="true" focusable="false"><polygon points="0.75,8 11.25,8 39.54,96 29.04,96"/><polygon points="119.25,8 108.75,8 80.46,96 90.96,96"/><polygon points="60,17.49 94.19,96 83.29,96 60,42.51 36.71,96 25.81,96"/><rect x="42.6" y="66.5" width="34.8" height="7" fill="#B8955A"/></svg>
+        </div>
       </div>
+      <span class="hs-label" id="hs-label" aria-hidden="true">Hlavná príčina</span>
+      <span class="hs-word" id="hs-word" aria-hidden="true"><b>AWELTIA</b><span>CONSULTING</span></span>
+      <span class="hs-hint" id="hs-hint" aria-hidden="true">Posuňte sa nižšie</span>
+    </div>
+  </section>
 
+  <section class="section bg-sand" id="ukazka" aria-labelledby="ukazka-title">
+    <div class="wrap sample-wrap">
+      <div class="section-head">
+        <span class="eyebrow">Ukážka výstupu</span>
+        <h2 id="ukazka-title">Čo dostane vedenie na stôl</h2>
+        <p class="lead">Zhrnutie na jednu stranu, tabuľku zistení s prioritami a plán zavedenia s termínmi. Ku každému odporúčaniu aj spôsob, ako sa zmena vyhodnotí.</p>
+      </div>
       <figure class="sample" aria-labelledby="sample-title">
         <div class="sample-top">
           <span class="sample-brand"><svg viewBox="0 6 120 92" aria-hidden="true"><rect x="42.6" y="66.5" width="34.8" height="7" fill="#B8955A"/><polygon points="0.75,8 11.25,8 39.54,96 29.04,96" fill="#1B2F6E"/><polygon points="119.25,8 108.75,8 80.46,96 90.96,96" fill="#1B2F6E"/><polygon points="60,17.49 94.19,96 83.29,96 60,42.51 36.71,96 25.81,96" fill="#1B2F6E"/></svg>AWELTIA CONSULTING</span>
@@ -145,7 +185,7 @@
           </tbody>
         </table>
         <div class="sample-rec"><strong>Odporúčanie 1</strong>Jedna evidencia, jedna zodpovedná osoba a interná lehota na odpoveď. Termín zavedenia: do 6 týždňov.</div>
-        <figcaption>Každý výstup obsahuje zhrnutie na jednu stranu, tabuľku zistení s prioritami, plán zavedenia a ukazovatele na vyhodnotenie. Ilustračná ukážka, údaje sú vymyslené.</figcaption>
+        <figcaption>Ilustračná ukážka, údaje sú vymyslené.</figcaption>
       </figure>
     </div>
   </section>
@@ -214,6 +254,7 @@
             <li>nácvik náročných rozhovorov pre personál</li>
           </ul>
           <p class="output"><b>Výstup:</b> analýza sťažností a nastavený postup ich vybavovania</p>
+          <a class="service-link" href="kontrola-staznosti.html">Skúste kontrolu vybavovania sťažností: 12 otázok</a>
         </article>
         <article class="service">
           <div class="rule"></div>
@@ -245,6 +286,40 @@
           <a class="btn btn-brass" href="#kontakt">Napísať nám</a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="cennik" aria-labelledby="cennik-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cenník</span>
+        <h2 id="cennik-title">Koľko to stojí</h2>
+        <p class="lead">Uvádzame ceny, od ktorých začíname. Presnú cenu dostanete v písomnej ponuke ešte pred začatím práce.</p>
+      </div>
+      <div class="prices">
+        <div class="price-row"><div><h3>Konzultácia</h3><p>Posúdenie situácie, odpoveď na konkrétnu otázku alebo druhý názor pred rozhodnutím.</p></div><p class="price"><b class="num" data-to="65">65</b>&nbsp;€ <span>za hodinu</span></p></div>
+        <div class="price-row"><div><h3>Technické posúdenie</h3><p>Posúdenie súčasného stavu alebo porovnanie ponúk v elektrotechnike s písomným odporúčaním.</p></div><p class="price"><span>od</span> <b class="num" data-to="490">490</b>&nbsp;€</p></div>
+        <div class="price-row"><div><h3>Rýchla diagnostika</h3><p>Jeden deň priamo u vás: rozhovory, podklady z prevádzky a správa pre vedenie so zisteniami a prioritami.</p></div><p class="price"><span>od</span> <b class="num" data-to="690">690</b>&nbsp;€</p></div>
+        <div class="price-row"><div><h3>Analýza sťažností a nastavenie postupu</h3><p>Príčiny a opakujúce sa vzorce v sťažnostiach, nový postup, zodpovednosti a lehoty. Zvyčajne 2 až 4 týždne.</p></div><p class="price"><span>od</span> <b class="num" data-to="1490">1&nbsp;490</b>&nbsp;€</p></div>
+        <div class="price-row"><div><h3>Moderované stretnutie pri konflikte</h3><p>Príprava so stranami, vedenie stretnutia a zápis s dohodnutými krokmi.</p></div><p class="price"><span>od</span> <b class="num" data-to="390">390</b>&nbsp;€</p></div>
+        <div class="price-row"><div><h3>Workshop pre tím</h3><p>Do 4 hodín a do 15 účastníkov, program pripravený na situáciu vašej organizácie.</p></div><p class="price"><span>od</span> <b class="num" data-to="590">590</b>&nbsp;€</p></div>
+      </div>
+      <div class="price-notes">
+        <div><strong>Konečné ceny</strong><span>Spoločnosť nie je platiteľom DPH, k uvedeným cenám sa nič nepripočítava.</span></div>
+        <div><strong>Cestovné</strong><span>V Bratislave cestovné neúčtujeme. Mimo Bratislavy 0,45&nbsp;€ za kilometer, čas strávený na ceste neúčtujeme.</span></div>
+        <div><strong>Cena vopred a písomne</strong><span>Rozsah, výstupy, termín a cenu odsúhlasíte pred začatím. Bez vášho súhlasu cena nerastie.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band" aria-labelledby="test-band-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Pre zdravotnícke a sociálne zariadenia</span>
+        <h2 id="test-band-title">Ako dobre vybavujete sťažnosti?</h2>
+        <p>12 otázok podľa medzinárodnej normy ISO 10002 a britských štandardov pre zdravotníctvo. Výsledok uvidíte hneď, odpovede sa nikam neodosielajú.</p>
+      </div>
+      <a class="btn btn-brass" href="kontrola-staznosti.html">Spustiť kontrolu</a>
     </div>
   </section>
 
@@ -307,7 +382,7 @@
       <div class="faq">
         <details>
           <summary>Koľko spolupráca stojí?</summary>
-          <p>Cenu uvedieme v písomnej ponuke ešte pred začatím práce, podľa dohodnutého rozsahu a výstupov. Spoločnosť nie je platiteľom DPH, k cene sa DPH nepripočítava.</p>
+          <p>Ceny, od ktorých začíname, sú uvedené v <a href="#cennik">cenníku</a>. Presnú cenu uvedieme v písomnej ponuke ešte pred začatím práce, podľa dohodnutého rozsahu a výstupov. Spoločnosť nie je platiteľom DPH, uvedené ceny sú konečné.</p>
         </details>
         <details>
           <summary>Ako dlho spolupráca trvá?</summary>
@@ -319,7 +394,7 @@
         </details>
         <details>
           <summary>Pracujete aj mimo Bratislavy?</summary>
-          <p>Áno, na celom Slovensku. Na stretnutia chodíme osobne k vám.</p>
+          <p>Áno, na celom Slovensku. Na stretnutia chodíme osobne k vám. Mimo Bratislavy účtujeme cestovné 0,45&nbsp;€ za kilometer, čas strávený na ceste neúčtujeme.</p>
         </details>
         <details>
           <summary>Ako narábate s citlivými informáciami?</summary>
@@ -354,10 +429,12 @@
   <div class="wrap">
     <div class="top">
       <span class="mark">AWELTIA CONSULTING</span>
-      <div class="links"><a class="social" href="https://www.linkedin.com/company/aweltia-consulting-s-r-o/" target="_blank" rel="noopener" aria-label="Aweltia Consulting na LinkedIne"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a><a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a><span>© 2026 Aweltia Consulting s. r. o.</span></div>
+      <div class="links"><a class="social" href="https://www.linkedin.com/company/aweltia-consulting-s-r-o/" target="_blank" rel="noopener" aria-label="Aweltia Consulting na LinkedIne"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a><a href="kontrola-staznosti.html">Kontrola vybavovania sťažností</a><a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a><span>© 2026 Aweltia Consulting s. r. o.</span></div>
     </div>
     <p class="legal">Aweltia Consulting s. r. o., Košická 19650/11, 821 09 Bratislava · IČO 54 954 487 · DIČ 2121891398<br>Spoločnosť je zapísaná v Obchodnom registri Mestského súdu Bratislava III, oddiel: Sro, vložka č. 205665/B.</p>
   </div>
 </footer>
+<script src="assets/js/animacie.js" defer></script>
+<script type="module" src="assets/js/scena.js"></script>
 </body>
 </html>
