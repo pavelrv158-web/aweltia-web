@@ -411,70 +411,47 @@ p { margin: 0; text-wrap: pretty; }
   body { font-size: 12pt; }
 }
 
-/* ---------- Úvod a príbeh: z chaosu poriadok (3D) ---------- */
-.hs { background: var(--royal-blue); color: #fff; position: relative; }
+/* ---------- Úvod s 3D animáciou: z chaosu poriadok ---------- */
+.hs { background: var(--royal-blue); color: #fff; position: relative; overflow: hidden; }
+.hs::after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 520px; height: 520px; background: url("../img/znacka-obrys.svg") no-repeat center / contain; opacity: .05; pointer-events: none; }
 .hs-stage { position: relative; }
 .hs-canvas { display: none; }
-.hs-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 80px); align-items: start; padding-block: clamp(64px, 10vw, 120px); }
-.hs-text { display: flex; flex-direction: column; gap: 56px; }
-.hs-panel { display: flex; flex-direction: column; gap: 14px; }
-.hs-panel .eyebrow { color: var(--brass-light); }
-.hs-panel h1 { color: #fff; margin-top: 4px; }
-.hs-panel h2 { color: #fff; }
-.hs-panel > p { font-size: 18px; color: var(--blue-tint); max-width: 48ch; }
-.hs-panel .lead { color: var(--blue-tint); margin-top: 8px; }
-.hs-panel .hero-actions { margin-top: 20px; }
-.hs-panel .hero-proof { margin-top: 18px; }
-.hs-panel > .btn { align-self: flex-start; margin-top: 10px; }
-.hs-light .btn-blue { background: var(--brass); color: var(--royal-blue-deep); }
-.hs-dots, .hs-label, .hs-word, .hs-hint, .hs-wash { display: none; }
-.hs-art { position: sticky; top: 120px; }
-.hs-logo { width: min(100%, 360px); margin-inline: auto; fill: #fff; }
+.hs-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(64px, 9vw, 112px); }
+.hs-text .eyebrow { color: var(--brass-light); }
+.hs-text h1 { color: #fff; margin-top: 18px; }
+.hs-text .lead { color: var(--blue-tint); margin-top: 22px; }
+.hs-art { position: relative; min-height: 460px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px; }
+.hs-logo { width: min(100%, 280px); fill: #fff; }
+.hs-cap { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.hs-step { font-size: 16px; font-weight: 600; color: var(--blue-tint); }
+.hs-dots, .hs-replay, .hs-label, .hs-word { display: none; }
 @media (max-width: 900px) {
-  .hs-grid { grid-template-columns: minmax(0, 1fr); }
-  .hs-art { position: static; order: -1; }
-  .hs-logo { width: 140px; margin: 0; }
+  .hs-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 24px; }
+  .hs-art { order: -1; min-height: 0; }
+  .hs-logo { width: 150px; }
 }
 
-/* s 3D animáciou: dlhá sekcia, scéna stojí na mieste */
-html.anim .hs { height: 460vh; }
-html.anim .hs-stage { position: sticky; top: 76px; height: calc(100vh - 76px); height: calc(100svh - 76px); overflow: hidden; }
-html.anim .hs-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; transition: opacity .5s ease; }
-html.anim .hs-grid { height: 100%; padding-block: 0; align-items: center; pointer-events: none; }
-html.anim .hs-text { display: grid; gap: 0; position: relative; height: 100%; align-items: center; }
-html.anim .hs-panel { grid-area: 1 / 1; opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); visibility: hidden; }
-html.anim .hs-panel.on { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
-html.anim .hs-hero { transition-duration: .35s; }
-html.anim .hs-light h2 { color: var(--royal-blue); }
-html.anim .hs-light > p { color: var(--muted); }
-html.anim .hs-light .eyebrow { color: var(--brass-text); }
-html.anim .hs-light .btn-blue { background: var(--royal-blue); color: #fff; }
-html.anim .hs-dots { display: flex; position: absolute; left: 0; top: 0; gap: 8px; list-style: none; margin: 0; padding: 0; transition: opacity .4s, transform .5s cubic-bezier(.2,.7,.2,1); }
-html.anim .hs-wash { display: block; position: absolute; inset: 0; z-index: 0; background: var(--cream); clip-path: circle(0px at 70% 50%); }
-html.anim .hs-dots li { width: 28px; height: 3px; background: currentColor; opacity: .25; transition: opacity .3s, background-color .3s; }
+/* s 3D animáciou */
+html.anim .hs-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+html.anim .hs-logo { visibility: hidden; height: 0; }
+html.anim .hs-art { justify-content: flex-end; padding-bottom: 6px; min-height: 580px; }
+html.anim .hs-cap { display: grid; justify-items: center; gap: 12px; }
+html.anim .hs-dots { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; grid-area: 1 / 1; }
+html.anim .hs-dots li { width: 28px; height: 3px; background: #fff; opacity: .25; transition: opacity .3s, background-color .3s; }
 html.anim .hs-dots li.on { opacity: 1; background: var(--brass); }
-html.anim .hs-art { position: static; height: 100%; }
-html.anim .hs-logo { display: none; }
+html.anim .hs-step { grid-area: 2 / 1; font-size: 18px; color: #fff; opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+html.anim .hs-step.on { opacity: 1; transform: none; }
+html.anim .hs-replay { display: inline-flex; grid-area: 3 / 1; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 600; color: var(--brass-light); background: transparent; border: 1px solid rgba(214,182,127,.45); border-radius: var(--radius); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .4s, border-color .2s, color .2s; }
+html.anim .hs-replay.on { opacity: 1; visibility: visible; }
+html.anim .hs-replay:hover { color: #fff; border-color: #fff; }
 html.anim .hs-label, html.anim .hs-word { display: block; position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; opacity: 0; will-change: transform, opacity; }
 html.anim .hs-label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-light); white-space: nowrap; padding: 5px 10px; border: 1px solid rgba(214,182,127,.55); border-radius: 3px; background: rgba(19,32,77,.6); }
-html.anim .hs-word { text-align: center; color: var(--royal-blue); white-space: nowrap; }
+html.anim .hs-word { text-align: center; color: #fff; white-space: nowrap; }
 html.anim .hs-word b { display: block; font-weight: 700; letter-spacing: .42em; margin-right: -.42em; }
 html.anim .hs-word span { display: block; font-weight: 500; letter-spacing: .8em; margin-right: -.8em; font-size: .38em; margin-top: .5em; }
-html.anim .hs-hint { display: flex; flex-direction: column; align-items: center; gap: 6px; position: absolute; left: 72%; bottom: 22px; transform: translateX(-50%); z-index: 2; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.7); transition: opacity .4s; pointer-events: none; }
-html.anim .hs-hint::after { content: ""; width: 10px; height: 10px; border-right: 2px solid var(--brass); border-bottom: 2px solid var(--brass); transform: rotate(45deg); animation: hs-bob 1.8s ease-in-out infinite; }
-@keyframes hs-bob { 0%, 100% { transform: translateY(0) rotate(45deg); } 50% { transform: translateY(6px) rotate(45deg); } }
 @media (max-width: 900px) {
-  html.anim .hs-grid { display: block; }
-  html.anim .hs-text { position: absolute; left: 0; right: 0; bottom: 0; height: auto; padding: 0 max(24px, env(safe-area-inset-left, 0px)) 26px; align-items: end; }
-  html.anim .hs-art { display: none; }
-  html.anim .hs-panel h2 { font-size: 26px; }
-  html.anim .hs-panel > p { font-size: 16.5px; }
-  html.anim .hs-hero h1 { font-size: 31px; }
-  html.anim .hs-hero .lead { font-size: 16.5px; line-height: 1.55; }
-  html.anim .hs-hero .hero-actions { margin-top: 14px; }
-  html.anim .hs-hero .hero-proof { display: none; }
-  html.anim .hs-dots { left: max(24px, env(safe-area-inset-left, 0px)); }
-  html.anim .hs-hint { display: none; }
+  html.anim .hs-art { min-height: 0; height: 420px; height: min(420px, 56svh); }
+  html.anim .hs-step { font-size: 16.5px; }
 }
 
 /* ukážka výstupu */

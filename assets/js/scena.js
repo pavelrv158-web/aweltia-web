@@ -1,5 +1,5 @@
-/* Aweltia Consulting – 3D príbeh v úvode stránky.
-   Úvod: časti značky a rozhádzané čiary sa vznášajú (chaos).
+/* Aweltia Consulting – 3D príbeh v úvode stránky. Prehrá sa sám raz po otvorení (asi 8 sekúnd).
+   Krok 1: časti značky a rozhádzané čiary sa vznášajú (chaos).
    Krok 2: všetko sa zoradí do stĺpcového grafu, mosadzný stĺpec je hlavná príčina.
    Krok 3: časti sa po jednej poskladajú do značky Aweltia, mosadzná priečka zapadne posledná.
    Ťahy značky sú tmavomodrý smalt, priečka brúsená mosadz.
@@ -26,13 +26,12 @@ function start() {
 
   const stage = sec.querySelector(".hs-stage");
   const art = document.getElementById("hs-art");
-  const panels = sec.querySelectorAll(".hs-panel");
+  const cap = sec.querySelector(".hs-cap");
+  const steps = sec.querySelectorAll(".hs-step");
   const dots = sec.querySelectorAll(".hs-dots li");
-  const dotsBox = sec.querySelector(".hs-dots");
+  const replay = document.getElementById("hs-replay");
   const label = document.getElementById("hs-label");
   const word = document.getElementById("hs-word");
-  const hint = document.getElementById("hs-hint");
-  const wash = document.getElementById("hs-wash");
 
   /* ---------- renderer, kamera, svetlo ---------- */
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
@@ -188,16 +187,15 @@ function start() {
     Wd = Math.max(1, r.width); Hd = Math.max(1, r.height);
     narrow = Wd < 900;
     R.setSize(Wd, Hd, false);
-    let ax, ay, aw, ah;
-    if (narrow) { ax = 0; ay = 0; aw = Wd; ah = Hd * .52; }
-    else { const a = art.getBoundingClientRect(); ax = a.left - r.left; ay = 0; aw = Math.max(200, a.width + 60); ah = Hd; ax -= 30; }
-    const upp = Math.max(236 / aw, 190 / ah);
+    const a = art.getBoundingClientRect(), c = cap.getBoundingClientRect();
+    const ax = a.left - r.left - (narrow ? 0 : 40), ay = a.top - r.top, aw = a.width + (narrow ? 0 : 80), ah = Math.max(160, c.top - a.top - 8);
+    const upp = Math.max(236 / aw, 204 / ah);
     const visH = Hd * upp;
     const dist = visH / 2 / Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     cam.aspect = Wd / Hd;
     cam.position.set(0, 0, dist);
     cam.lookAt(0, 0, 0);
-    cam.setViewOffset(Wd, Hd, Wd / 2 - (ax + aw / 2), Hd / 2 - (ay + ah / 2), Wd, Hd);
+    cam.setViewOffset(Wd, Hd, Wd / 2 - (ax + aw / 2), Hd / 2 - (ay + ah * .45), Wd, Hd);
     cam.updateProjectionMatrix();
     ppu = 1 / upp;
   }
@@ -214,12 +212,21 @@ function start() {
   /* ---------- kreslenie ---------- */
   let mx = 0, my = 0, tmx = 0, tmy = 0, lastStep = -1;
   const shape = [[0, 0], [0, 0], [0, 0], [0, 0]], local = [[0, 0], [0, 0], [0, 0], [0, 0]];
+  /* časová os: sekundy -> fáza príbehu */
+  const KEY = [[0, 0], [1.9, .30], [3.3, .47], [4.8, .58], [7.0, .84], [7.8, .92]];
+  const END = KEY[KEY.length - 1][0];
+  let elapsed = -.6, prevT = 0;
   function progress() {
-    const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
-    return span > 0 ? cl(-r.top / span) : 0;
+    const e = elapsed;
+    if (e <= 0) return 0;
+    for (let i = 1; i < KEY.length; i++) if (e <= KEY[i][0]) { const a = KEY[i - 1], b = KEY[i]; return lp(a[1], b[1], (e - a[0]) / (b[0] - a[0])); }
+    return KEY[KEY.length - 1][1];
   }
   function draw(time) {
-    const p = progress(), t = time / 1000;
+    const t = time / 1000;
+    if (prevT) elapsed += Math.min(.05, t - prevT); // pri prepnutí karty animácia počká
+    prevT = t;
+    const p = progress();
     mx = lp(mx, tmx, .05); my = lp(my, tmy, .05);
     let e2avg = 0;
     for (const q of pieces) {
@@ -251,11 +258,6 @@ function start() {
       q.mesh.scale.setScalar(Math.max(.0001, s));
       q.mesh.visible = s > .002;
     }
-    // farby materiálu: svetlý smalt na tmavom pozadí, kráľovská modrá na svetlom
-    const tc = sm((p - .66) / .14);
-    enamel.color.lerpColors(C.light, C.blue, tc);
-    enamel.envMapIntensity = lp(.75, .45, tc);
-    steel.color.lerpColors(C.soft, C.blue, tc);
     // celok: pomalé otáčanie v chaose, natočenie pri skladaní (odlesk prebehne po mosadzi), myš
     const chaosK = 1 - eio((p - .3) / .16);
     const turn = -.42 * sm((p - .5) / .08) * (1 - eio((p - .62) / .24));
@@ -267,24 +269,14 @@ function start() {
     axis.material.opacity = .6 * axis.scale.x;
     R.render(S, cam);
 
-    // HTML vrstvy
-    const bg = mixc(BG.royal, BG.deep, sm((p - .1) / .14));
-    sec.style.backgroundColor = "rgb(" + bg.join(",") + ")";
-    // svetlé pozadie sa odhalí v kruhu od stredu značky
-    const wr = eio((p - .66) / .11);
-    if (wr > 0) { const c0 = toScreen(0, 0, 0); wash.style.clipPath = "circle(" + (wr * Math.hypot(Wd, Hd)).toFixed(1) + "px at " + c0[0].toFixed(1) + "px " + c0[1].toFixed(1) + "px)"; }
-    else wash.style.clipPath = "circle(0px at 50% 50%)";
-    const step = p < .13 ? 0 : p < .42 ? 1 : p < .645 ? 2 : p < .735 ? -1 : 3;
+    // popisky krokov pod obrazom
+    const step = p < .30 ? 0 : p < .58 ? 1 : 2;
     if (step !== lastStep) {
-      panels.forEach((el, i) => el.classList.toggle("on", i === step));
-      dots.forEach((el, i) => el.classList.toggle("on", i === step - 1));
-      dotsBox.style.opacity = step <= 0 ? 0 : 1;
-      dotsBox.style.color = step === 3 ? "#1b2f6e" : "#ffffff";
-      if (step > 0) { const pa = panels[step]; dotsBox.style.transform = "translateY(" + Math.max(0, pa.offsetTop - 30) + "px)"; }
+      steps.forEach((el, i) => el.classList.toggle("on", i === step));
+      dots.forEach((el, i) => el.classList.toggle("on", i === step));
       lastStep = step;
     }
-    cv.style.opacity = narrow && step === 0 ? .3 : 1;
-    hint.style.opacity = 1 - sm(p / .04);
+    replay.classList.toggle("on", elapsed > END + .3);
     // popis hlavnej príčiny
     const lb = eio((p - .42) / .05) * (1 - eio((p - .57) / .04));
     if (lb > .001) {
@@ -293,7 +285,7 @@ function start() {
     }
     label.style.opacity = lb.toFixed(3);
     // nápis pod značkou
-    const wo = sm((p - .8) / .08);
+    const wo = sm((p - .84) / .07);
     if (wo > .001) {
       const sp = toScreen(0, -62, 0), fs = Math.max(13, ppu * 12.5);
       word.style.fontSize = fs.toFixed(1) + "px";
@@ -306,12 +298,13 @@ function start() {
 
   /* ---------- slučka ---------- */
   let running = false, raf = 0;
-  const loop = (tm) => { draw(tm); raf = running ? requestAnimationFrame(loop) : 0; };
-  const io = new IntersectionObserver((en) => { running = en[0].isIntersecting; if (running && !raf) raf = requestAnimationFrame(loop); });
+  const loop = (tm) => { draw(tm); raf = running ? requestAnimationFrame(loop) : 0; if (!raf) prevT = 0; };
+  const io = new IntersectionObserver((en) => { running = en[0].isIntersecting; if (running && !raf) { prevT = 0; raf = requestAnimationFrame(loop); } }, { threshold: .35 });
   io.observe(sec);
   const ro = new ResizeObserver(() => { size(); draw(performance.now()); });
   ro.observe(stage);
   addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; tmx = e.clientX / innerWidth * 2 - 1; tmy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  replay.addEventListener("click", () => { elapsed = -.3; lastStep = -1; });
   size(); draw(0);
-  window.__hs = { draw, pieces };
+  window.__hs = { seek: (x) => { elapsed = x; } };
 }
