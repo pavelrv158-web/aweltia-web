@@ -42,4 +42,4 @@ Statická webstránka spoločnosti Aweltia Consulting s. r. o. pre GitHub Pages.
 ## Úpravy
 
 - Texty sú priamo v `index.html`. Po úprave stačí súbor znova nahrať do repozitára, web sa aktualizuje za pár minút.
-- Firemný e-mail je zatiaľ `aweltia.consulting@gmail.com`. Po zriadení e-mailu na doméne ho nahraď vo všetkých HTML súboroch. GitHub Pages e-mail neposkytuje, schránku treba zriadiť u poskytovateľa e-mailu a doplniť jeho MX záznamy do DNS.
+- Firemný e-mail: `pavel.valtos@aweltia.sk` (Websupport Biznis Mail).
